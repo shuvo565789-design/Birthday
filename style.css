@@ -1,0 +1,938 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(circle at top, #fff0f7, #ffd6e8 45%, #ffc0d9);
+
+  color: #5a1935;
+}
+
+/* PAGE SYSTEM */
+
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 35px 20px;
+
+  overflow: hidden;
+}
+
+.page.active {
+  display: flex;
+  animation: pageIn 1s ease;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* FLOATING HEARTS */
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  font-size: 20px;
+
+  animation:
+    floatHeart linear forwards;
+
+  opacity: .7;
+}
+
+@keyframes floatHeart {
+
+  0% {
+    transform:
+      translateY(0)
+      rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: .8;
+  }
+
+  100% {
+    transform:
+      translateY(-110vh)
+      rotate(360deg);
+    opacity: 0;
+  }
+}
+
+
+/* FLOWERS */
+
+.flowers {
+  font-size: 30px;
+  letter-spacing: 10px;
+  margin-bottom: 25px;
+
+  animation:
+    flowerFloat 3s ease-in-out infinite;
+}
+
+@keyframes flowerFloat {
+
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+
+/* PAGE 1 */
+
+.hero {
+  text-align: center;
+  max-width: 800px;
+}
+
+.small-text {
+  font-size: 15px;
+  letter-spacing: 4px;
+  color: #9b496b;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 10vw, 110px);
+  color: #d21f62;
+
+  text-shadow:
+    0 0 20px rgba(255, 105, 160, .35);
+
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow:
+      0 0 10px rgba(255, 105, 160, .3);
+  }
+
+  to {
+    text-shadow:
+      0 0 35px rgba(255, 70, 130, .8);
+  }
+}
+
+.hero h2 {
+  font-size: clamp(24px, 5vw, 45px);
+  color: #7c2446;
+  margin-bottom: 35px;
+}
+
+.from {
+  font-family: 'Great Vibes', cursive;
+  font-size: 35px;
+  color: #a3335b;
+  margin: 30px 0;
+}
+
+
+/* CAKE */
+
+.cake {
+  position: relative;
+  width: 190px;
+  height: 170px;
+
+  margin: 30px auto;
+
+  animation:
+    cakeFloat 3s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.cake-top {
+  font-size: 90px;
+  filter: drop-shadow(0 10px 15px rgba(150, 30, 70, .2));
+}
+
+.cake-body {
+  position: absolute;
+  left: 35px;
+  top: 80px;
+
+  width: 120px;
+  height: 55px;
+
+  border-radius: 10px 10px 25px 25px;
+
+  background:
+    linear-gradient(#ff9ab9, #e95c8d);
+
+  box-shadow:
+    0 10px 20px rgba(150, 30, 70, .25);
+}
+
+.cake-cream {
+  position: absolute;
+  left: 35px;
+  top: 75px;
+
+  width: 120px;
+  height: 15px;
+
+  border-radius: 50%;
+
+  background: white;
+}
+
+.candle {
+  position: absolute;
+  top: 35px;
+  left: 80px;
+
+  font-size: 25px;
+
+  animation: candleGlow 1s infinite alternate;
+}
+
+@keyframes candleGlow {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.15);
+  }
+}
+
+
+/* BUTTON */
+
+button {
+  border: 0;
+  padding: 14px 30px;
+
+  border-radius: 50px;
+
+  background:
+    linear-gradient(135deg, #d92162, #ff6698);
+
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 25px rgba(210, 33, 98, .3);
+
+  transition: .3s;
+}
+
+button:hover {
+  transform:
+    translateY(-4px)
+    scale(1.04);
+
+  box-shadow:
+    0 15px 35px rgba(210, 33, 98, .5);
+}
+
+
+/* PAGE 2 */
+
+.love-card {
+  max-width: 700px;
+  width: 100%;
+
+  text-align: center;
+
+  padding: 50px 35px;
+
+  border-radius: 35px;
+
+  background:
+    rgba(255,255,255,.65);
+
+  backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255,255,255,.7);
+
+  box-shadow:
+    0 25px 80px rgba(120, 20, 70, .18);
+}
+
+.love-card h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 65px;
+  color: #d02161;
+}
+
+.love-card > p {
+  font-size: 20px;
+  margin: 20px;
+}
+
+.quote-box {
+  margin: 35px 0;
+
+  padding: 30px;
+
+  border-left: 3px solid #e93672;
+  border-right: 3px solid #e93672;
+
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  line-height: 1.8;
+}
+
+.heart-big {
+  font-size: 70px;
+
+  animation:
+    heartBeat 1.2s infinite;
+}
+
+@keyframes heartBeat {
+  0%,100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+
+/* PAGE 3 */
+
+.lock-card {
+  max-width: 480px;
+  width: 100%;
+
+  text-align: center;
+
+  padding: 45px 30px;
+
+  background: rgba(255,255,255,.7);
+
+  backdrop-filter: blur(20px);
+
+  border-radius: 30px;
+
+  box-shadow:
+    0 20px 70px rgba(100, 20, 60, .2);
+}
+
+.lock {
+  font-size: 70px;
+
+  animation:
+    lockShake 2s infinite;
+}
+
+@keyframes lockShake {
+  0%,90%,100% {
+    transform: rotate(0);
+  }
+
+  93% {
+    transform: rotate(-8deg);
+  }
+
+  96% {
+    transform: rotate(8deg);
+  }
+}
+
+.lock-card h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+  color: #ce205e;
+}
+
+.hint {
+  margin: 25px 0;
+
+  padding: 15px;
+
+  border-radius: 15px;
+
+  background: #fff0f6;
+
+  color: #7a2948;
+}
+
+.password-hint {
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  max-width: 230px;
+
+  padding: 15px;
+
+  text-align: center;
+
+  border: 2px solid #ef8cac;
+
+  border-radius: 30px;
+
+  outline: none;
+
+  font-size: 25px;
+
+  letter-spacing: 10px;
+
+  color: #9b1d4e;
+
+  margin-bottom: 18px;
+}
+
+input:focus {
+  box-shadow:
+    0 0 20px rgba(220, 40, 100, .25);
+}
+
+#error {
+  color: #d51e4e;
+  margin-top: 15px;
+}
+
+
+/* PAGE 4 */
+
+.loading-screen {
+  text-align: center;
+}
+
+.flower-animation {
+  font-size: 100px;
+
+  animation:
+    flowerSpin 2s linear infinite;
+}
+
+@keyframes flowerSpin {
+  from {
+    transform: rotate(0deg) scale(.8);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1.15);
+  }
+
+  to {
+    transform: rotate(360deg) scale(.8);
+  }
+}
+
+.loading-screen h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+  color: #ce205e;
+}
+
+.loading-screen p {
+  margin-top: 20px;
+}
+
+.loading-bar {
+  width: 280px;
+  height: 10px;
+
+  margin: 25px auto;
+
+  background: rgba(255,255,255,.6);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.loading-bar div {
+  width: 0;
+  height: 100%;
+
+  background:
+    linear-gradient(90deg, #e52e6b, #ff9ab8);
+
+  animation:
+    loading 2s linear forwards;
+}
+
+@keyframes loading {
+  to {
+    width: 100%;
+  }
+}
+
+
+/* PAGE 5 */
+
+.gift-section {
+  text-align: center;
+  max-width: 700px;
+}
+
+.gift-section h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 65px;
+  color: #d01f60;
+}
+
+.gift-section p {
+  line-height: 1.8;
+}
+
+.gift-box {
+  position: relative;
+
+  width: 210px;
+  height: 190px;
+
+  margin: 50px auto 30px;
+
+  cursor: pointer;
+
+  animation:
+    giftFloat 2s infinite;
+}
+
+@keyframes giftFloat {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.box {
+  position: absolute;
+
+  width: 180px;
+  height: 130px;
+
+  bottom: 0;
+  left: 15px;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(135deg, #e9366e, #b81752);
+
+  box-shadow:
+    0 20px 30px rgba(130, 20, 60, .3);
+}
+
+.lid {
+  position: absolute;
+
+  z-index: 2;
+
+  top: 35px;
+  left: 5px;
+
+  width: 200px;
+  height: 40px;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(135deg, #ff4e83, #cf1e5d);
+
+  transition: 1s;
+}
+
+.ribbon {
+  position: absolute;
+
+  left: 75px;
+
+  width: 30px;
+  height: 100%;
+
+  background: #ffd36a;
+}
+
+.gift-box.open .lid {
+  transform:
+    translateY(-100px)
+    rotate(-10deg);
+}
+
+#ringReveal {
+  display: none;
+
+  animation:
+    reveal .8s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ring {
+  font-size: 100px;
+
+  animation:
+    ringGlow 1.5s infinite alternate;
+}
+
+@keyframes ringGlow {
+  from {
+    filter: drop-shadow(0 0 5px gold);
+    transform: rotate(-8deg);
+  }
+
+  to {
+    filter: drop-shadow(0 0 35px gold);
+    transform: rotate(8deg);
+  }
+}
+
+#ringReveal h2 {
+  color: #a51d4d;
+}
+
+
+/* PAGE 6 */
+
+.romantic {
+  text-align: center;
+  max-width: 650px;
+}
+
+.romantic h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 65px;
+  color: #d12061;
+}
+
+.hand-scene {
+  position: relative;
+
+  height: 250px;
+
+  margin: 30px auto;
+}
+
+.hand {
+  font-size: 120px;
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform:
+    translate(-50%,-50%);
+}
+
+.ring-hand {
+  position: absolute;
+
+  font-size: 40px;
+
+  left: 58%;
+  top: 38%;
+
+  animation:
+    ringAppear 2s infinite alternate;
+}
+
+@keyframes ringAppear {
+  from {
+    transform: scale(.8) rotate(-10deg);
+  }
+
+  to {
+    transform: scale(1.1) rotate(10deg);
+  }
+}
+
+.kiss {
+  position: absolute;
+
+  font-size: 55px;
+
+  left: 35%;
+  top: 60%;
+
+  animation:
+    kissMove 2s infinite ease-in-out;
+}
+
+@keyframes kissMove {
+  0%,100% {
+    transform: translate(0,0) rotate(-15deg);
+  }
+
+  50% {
+    transform:
+      translate(30px,-35px)
+      rotate(-5deg);
+  }
+}
+
+.kiss-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 35px;
+  color: #92244d;
+}
+
+
+/* PAGE 7 */
+
+.surprise {
+  text-align: center;
+}
+
+.sparkles {
+  font-size: 45px;
+
+  animation:
+    sparkle 1.5s infinite alternate;
+}
+
+@keyframes sparkle {
+  from {
+    transform: scale(.9);
+  }
+
+  to {
+    transform: scale(1.2);
+  }
+}
+
+.surprise h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 75px;
+  color: #d02060;
+}
+
+.surprise p {
+  font-size: 20px;
+  line-height: 2;
+  margin: 25px;
+}
+
+
+/* FINAL PAGE */
+
+.final-page {
+  max-width: 850px;
+  width: 100%;
+
+  text-align: center;
+
+  padding: 20px;
+}
+
+.final-page h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 75px;
+  color: #d11f60;
+
+  margin-bottom: 30px;
+}
+
+.letter {
+  text-align: left;
+
+  padding: 40px;
+
+  border-radius: 30px;
+
+  background:
+    rgba(255,255,255,.72);
+
+  backdrop-filter: blur(15px);
+
+  box-shadow:
+    0 25px 80px rgba(100, 20, 60, .2);
+
+  line-height: 2;
+
+  font-size: 16px;
+}
+
+.letter p {
+  margin-bottom: 25px;
+}
+
+.letter .love {
+  text-align: center;
+
+  font-family: 'Great Vibes', cursive;
+
+  font-size: 45px;
+
+  color: #d31d60;
+}
+
+.letter h2 {
+  text-align: center;
+
+  color: #d21d5f;
+
+  margin-top: 40px;
+}
+
+.letter h3 {
+  text-align: center;
+
+  font-family: 'Great Vibes', cursive;
+
+  font-size: 50px;
+
+  color: #d51e60;
+}
+
+.forever {
+  text-align: center;
+
+  font-family: 'Great Vibes', cursive;
+
+  font-size: 42px;
+
+  margin: 20px 0;
+
+  color: #7c2546;
+}
+
+.signature {
+  text-align: right;
+
+  font-family: 'Great Vibes', cursive;
+
+  font-size: 40px;
+
+  color: #c21e58;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .page {
+    padding: 25px 15px;
+  }
+
+  .flowers {
+    font-size: 23px;
+    letter-spacing: 4px;
+  }
+
+  .hero h1 {
+    font-size: 65px;
+  }
+
+  .hero h2 {
+    font-size: 28px;
+  }
+
+  .love-card {
+    padding: 35px 20px;
+  }
+
+  .love-card h1,
+  .gift-section h1,
+  .romantic h1 {
+    font-size: 50px;
+  }
+
+  .quote-box {
+    font-size: 27px;
+    padding: 20px 10px;
+  }
+
+  .lock-card {
+    padding: 35px 20px;
+  }
+
+  .loading-screen h1 {
+    font-size: 43px;
+  }
+
+  .surprise h1 {
+    font-size: 55px;
+  }
+
+  .final-page h1 {
+    font-size: 58px;
+  }
+
+  .letter {
+    padding: 25px 20px;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .letter h3 {
+    font-size: 42px;
+  }
+
+  .forever {
+    font-size: 34px;
+  }
+
+  .signature {
+    font-size: 34px;
+  }
+}
